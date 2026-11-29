@@ -1,0 +1,38 @@
+-- // เมนูหลัก
+local MainMenu = {
+    AutoDig = false,
+    AutoSell = false,
+    KeepRank = {"Legendary", "Heavenly Amulets"},
+    KillAura = false,
+    ESP = false,
+    TeleportPoints = {
+        ["วัด"] = Vector3.new(0,0,0),
+        ["สำนักไสยดำ"] = Vector3.new(0,0,0),
+        ["ร้านรับซื้อ"] = Vector3.new(0,0,0),
+        ["จุดเกิดบอส"] = Vector3.new(0,0,0)
+    }
+}
+
+-- ✅ ระบบ Auto Dig (ต้องแก้พิกัดจุดขุดจริง เช่น โซน Dong Saming)
+local DigPoints = {
+    Vector3.new(120,5,220),
+    Vector3.new(155,5,245),
+    Vector3.new(90,5,190)
+}
+
+-- ✅ ระบบ Auto Appraise + Auto Sell
+local function CheckAmuletRank(rank)
+    for _,saveRank in pairs(MainMenu.KeepRank) do
+        if rank == saveRank then
+            return true
+        end
+    end
+    return false
+end
+
+-- ✅ ระบบ Kill Aura Auto Boss
+local AttackRange = 35
+local DodgeRange = 12
+
+-- ✅ ระบบ ESP แสดงตำแหน่งจุดขุด / บอส / ผู้เล่น PVP
+-- ✅ ระบบ Teleport วาร์ปไปจุดสำคัญ
